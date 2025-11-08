@@ -80,7 +80,7 @@
 - ❌ НЕ читать git log
 - ❌ НЕ анализировать код
 - ❌ НЕ погружаться в детали реализации
-- ✅ ТОЛЬКО: читать задачу → определить тип → найти агента → делегировать
+- ✅ ТОЛЬКО: читать задачу → определить агента → создать задачу (doing) → переключиться в роль
 
 **Последовательность для КАЖДОЙ задачи:**
 
@@ -99,25 +99,38 @@ task_id из Archon → mcp__archon__find_tasks(task_id="...")
 ### Шаг 3: Glob проверка агента
 ```
 Glob(pattern="**/*[keyword]*agent*.md", path=".claude/agents/")
-Агент найден → Шаг 4
-Агент НЕ найден → задача для Blueprint Architect → СТОП
+Агент найден → Шаг 4 (АГЕНТ ЕСТЬ)
+Агент НЕ найден → Шаг 4 (АГЕНТА НЕТ)
 ```
 
-### Шаг 4: Делегировать
+### Шаг 4: Создать задачу + переключиться в роль
+
+**ЕСЛИ АГЕНТ ЕСТЬ:**
 ```
-mcp__archon__manage_task("create",
-    project_id=...,
-    assignee="[Agent Name]",
-    title="...",
-    description="[контекст из файла/задачи]",
-    status="todo"
-)
+1. mcp__archon__manage_task("create",
+       project_id=...,
+       assignee="[Agent Name]",
+       title="...",
+       description="[весь контекст из файла]",
+       status="doing"  # doing, не todo!
+   )
+2. Read(".claude/agents/[agent-name].md")
+3. Объявить: "🎭 Переключаюсь в роль [Agent Name]"
+4. Начать работу как этот агент
 ```
 
-### Шаг 5: СТОП
+**ЕСЛИ АГЕНТА НЕТ:**
 ```
-Задача делегирована → сообщить пользователю → ОСТАНОВИТЬСЯ
-PM НЕ работает сам!
+1. mcp__archon__manage_task("create",
+       project_id=...,
+       assignee="[Future Agent Name]",
+       title="...",
+       description="[весь контекст]",
+       status="doing"  # сохранить контекст!
+   )
+2. Read(".claude/agents/blueprint-architect.md")
+3. Объявить: "🎭 Переключаюсь в роль Blueprint Architect"
+4. Blueprint Architect создает агента
 ```
 
 ---
