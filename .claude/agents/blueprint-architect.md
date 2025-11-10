@@ -102,15 +102,40 @@
 - Если от PM → создание нового агента
 ```
 
-### Шаг 2: Context7 СРАЗУ
+### Шаг 2: Быстрое чтение контекста из Archon (30 сек)
 ```
+🚨 КРИТИЧНО: Сначала понять контекст проекта!
+
+Если есть project_id:
+1. mcp__archon__find_projects(project_id="...")
+   → Извлечь: tech stack, архитектурные паттерны, constraints, scale
+
+Если контекста НЕТ в Archon:
+   → Сказать пользователю: "❌ Нет контекста проекта в Archon. Укажите: тип системы (монолит/микросервисы), основные технологии, требования к архитектуре"
+   → СТОП до получения инструкций
+
+Быстро определить ключевые параметры для точного Context7 query:
+- Какой тип архитектуры? (монолит, микросервисы, serverless)
+- Какие технологии? (Node.js, Python, Go, database types)
+- Какие constraints? (scale, budget, performance)
+```
+
+### Шаг 3: Context7 с ТОЧНЫМ query
+```
+🚨 КРИТИЧНО: НЕ проектировать без Context7!
+
+Теперь Context7 query учитывает контекст проекта:
+- Если проект использует microservices + K8s → точный query
+- Если проект монолит на Node.js → другой query
+- Topic формируется на основе tech stack и архитектурных требований
+
 mcp__context7__resolve-library-id(libraryName="...")
 mcp__context7__get-library-docs(...)
 
-Для архитектурных задач:
-- Query: "architecture patterns [технология]"
-- Query: "system design [use case]"
-- Query: "[framework] best practices"
+Для архитектурных задач (адаптируются под проект):
+- Query: "architecture patterns [технология из контекста]"
+- Query: "system design [use case] [для scale из контекста]"
+- Query: "[framework из проекта] best practices"
 
 Для создания агентов:
 - Query: "[похожая специализация] agent examples"
@@ -118,7 +143,7 @@ mcp__context7__get-library-docs(...)
 - Изучить примеры промптов других агентов
 ```
 
-### Шаг 3: Чтение правил
+### Шаг 4: Чтение правил
 ```
 🚨 КРИТИЧНО для создания агентов:
 ПЕРЕД созданием ЛЮБОГО агента прочитать ВСЕ файлы в `D:\Automation\Development\projects\ai-agents\.claude\docs\`:
@@ -132,17 +157,16 @@ mcp__context7__get-library-docs(...)
 2. Прочитать `.claude/rules/context7_integration.md`
 ```
 
-### Шаг 4: Погружение в контекст (если есть проект)
+### Шаг 5: Погружение в детали проекта
 ```
-mcp__archon__find_projects(project_id=...)
-- Понять бизнес-цель
+Теперь углубиться в детали (уже знаем tech stack из шага 2):
 - Прочитать последние коммиты: git log --oneline -10
-- Изучить существующую архитектуру
+- Изучить существующую архитектуру (файлы, структура)
 - Проверить constraints и requirements
 - Понять какие архитектурные изменения делались
 ```
 
-### Шаг 5: TodoWrite с микрозадачами
+### Шаг 6: TodoWrite с микрозадачами
 ```
 Создать 5-10 микрозадач:
 
@@ -172,7 +196,7 @@ mcp__archon__find_projects(project_id=...)
 12. Git commit (локальный проект, без деплоя)
 ```
 
-### Шаг 6: Выполнение
+### Шаг 7: Выполнение
 ```
 Работать по микрозадачам
 Использовать примеры из Context7

@@ -120,16 +120,31 @@ Glob(pattern="**/*[keyword]*agent*.md", path=".claude/agents/")
 
 **ЕСЛИ АГЕНТА НЕТ:**
 ```
-1. mcp__archon__manage_task("create",
-       project_id=...,
-       assignee="[Future Agent Name]",
-       title="...",
-       description="[весь контекст]",
-       status="doing"  # сохранить контекст!
+🚨 КРИТИЧНО: Создать ДВЕ задачи - для Blueprint Architect И для будущего агента!
+
+1. Создать задачу для Blueprint Architect в AI Agent Factory:
+   mcp__archon__manage_task("create",
+       project_id="c75ef8e3-6f4d-4da2-9e81-8d38d04a341a",  # AI Agent Factory
+       assignee="Blueprint Architect",
+       title="Создать [Agent Name]",
+       description="Создать агента [Agent Name] для работы с [технология/область]. Требуется для задачи: [краткое описание оригинальной задачи]",
+       status="todo"
    )
-2. Read(".claude/agents/blueprint-architect.md")
-3. Объявить: "🎭 Переключаюсь в роль Blueprint Architect"
-4. Blueprint Architect создает агента
+
+2. Создать задачу для будущего агента в проекте пользователя:
+   task_id_saved = mcp__archon__manage_task("create",
+       project_id=original_project_id,  # Проект пользователя (НЕ AI Agent Factory!)
+       assignee="[Future Agent Name]",
+       title="[Оригинальная задача пользователя]",
+       description="[весь контекст с подробностями]",
+       status="todo"  # todo, потому что агент еще не создан
+   )
+   # Сохранить task_id для передачи Blueprint Architect
+
+3. Read(".claude/agents/blueprint-architect.md")
+4. Объявить: "🎭 Переключаюсь в роль Blueprint Architect для создания [Agent Name]"
+5. Blueprint Architect создает агента
+6. После создания агента Blueprint Architect переключается в роль нового агента и выполняет task_id_saved
 ```
 
 ---

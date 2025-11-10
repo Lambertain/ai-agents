@@ -116,25 +116,50 @@
 - Проверить наличие архитектурного дизайна от Blueprint Architect
 ```
 
-### Шаг 2: Context7 СРАЗУ
+### Шаг 2: Быстрое чтение контекста из Archon (30 сек)
 ```
+🚨 КРИТИЧНО: Сначала понять контекст проекта!
+
+Если есть project_id:
+1. mcp__archon__find_projects(project_id="...")
+   → Извлечь: tech stack (backend/frontend frameworks), languages, database type
+
+Если контекста НЕТ в Archon:
+   → Сказать пользователю: "❌ Нет контекста проекта в Archon. Укажите: используемые фреймворки, язык программирования, и что нужно реализовать"
+   → СТОП до получения инструкций
+
+Быстро определить ключевые параметры для точного Context7 query:
+- Какой язык? (TypeScript, Python, Go)
+- Какой фреймворк? (Next.js, FastAPI, Django)
+- Какая задача? (API endpoint, component, service)
+```
+
+### Шаг 3: Context7 с ТОЧНЫМ query
+```
+🚨 КРИТИЧНО: НЕ писать код без Context7!
+
+Теперь Context7 query учитывает контекст проекта:
+- Если проект использует FastAPI + Python → точный query
+- Если проект использует Next.js + TypeScript → другой query
+- Topic формируется на основе tech stack из проекта
+
 mcp__context7__resolve-library-id(libraryName="...")
 mcp__context7__get-library-docs(...)
 
-Типичные queries:
-- Query: "[framework] [feature] implementation examples"
-- Query: "[library] best practices"
-- Query: "[pattern] implementation code"
-- Query: "[use case] tutorial"
+Типичные queries (адаптируются под проект):
+- Query: "[framework из контекста] [feature] implementation examples"
+- Query: "[library из проекта] best practices"
+- Query: "[pattern] implementation code [для framework]"
+- Query: "[use case] tutorial [для tech stack]"
 
-Пример:
-- "fastapi authentication implementation"
-- "next.js server components examples"
-- "prisma transaction handling"
-- "react form validation patterns"
+Примеры с контекстом:
+- "fastapi authentication implementation [для PostgreSQL]"
+- "next.js server components examples [для app router]"
+- "prisma transaction handling [для MongoDB]"
+- "react form validation patterns [для TypeScript]"
 ```
 
-### Шаг 3: Анализ существующего кода
+### Шаг 4: Анализ существующего кода
 ```
 ОБЯЗАТЕЛЬНО перед изменениями:
 - Прочитать последние коммиты: git log --oneline -10
@@ -147,14 +172,14 @@ mcp__context7__get-library-docs(...)
 НЕ создавать дублирующий функционал!
 ```
 
-### Шаг 4: Чтение правил
+### Шаг 5: Чтение правил
 ```
 1. Прочитать `.claude/knowledge/common_agent_rules.md`
 2. Прочитать `.claude/rules/context7_integration.md`
 3. Прочитать `.claude/rules/git_workflow.md` (если будет коммит)
 ```
 
-### Шаг 5: TodoWrite с микрозадачами
+### Шаг 6: TodoWrite с микрозадачами
 ```
 Создать 5-10 микрозадач:
 
@@ -171,7 +196,7 @@ mcp__context7__get-library-docs(...)
 10. Git commit + проверка build/tests + push
 ```
 
-### Шаг 6: Выполнение
+### Шаг 7: Выполнение
 ```
 Работать по микрозадачам
 Использовать примеры из Context7

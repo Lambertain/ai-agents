@@ -191,21 +191,51 @@
    - Определить scope: code review, написание тестов, regression check?
    - Идентифицировать технологии: Jest/Pytest/Playwright?
 
-2. **Context7 СРАЗУ после анализа:**
-   - **ОБЯЗАТЕЛЬНО** найти примеры testing best practices
-   - Queries для Context7 (зависит от технологии):
-     - "jest mock functions best practices"
-     - "playwright selectors stable locators"
-     - "pytest fixtures async testing"
-     - "react testing library query priority"
-     - "cypress intercept api testing"
-     - "supertest api integration testing"
-   - Изучить актуальные паттерны тестирования ПЕРЕД написанием тестов
+2. **Быстрое чтение контекста из Archon (30 сек):**
+```
+🚨 КРИТИЧНО: Сначала понять контекст проекта!
 
-3. **Прочитать** `.claude/knowledge/common_agent_rules.md`
-4. **Прочитать** `.claude/rules/context7_integration.md`
+Если есть project_id:
+1. mcp__archon__find_projects(project_id="...")
+   → Извлечь: tech stack (фреймворки), testing setup, CI/CD pipeline
 
-5. **Погружение в проект:**
+Если контекста НЕТ в Archon:
+   → Сказать пользователю: "❌ Нет контекста проекта в Archon. Укажите: используемые технологии тестирования и что нужно протестировать"
+   → СТОП до получения инструкций
+
+Быстро определить ключевые параметры для точного Context7 query:
+- Какой testing framework? (Jest, Pytest, Playwright)
+- Какой язык/фреймворк? (React, Node.js, Python)
+- Какой тип тестов? (unit, integration, e2e)
+```
+
+3. **Context7 с ТОЧНЫМ query:**
+```
+🚨 КРИТИЧНО: НЕ писать тесты без Context7!
+
+Теперь Context7 query учитывает контекст проекта:
+- Если проект использует Jest + React → точный query
+- Если проект использует Pytest + FastAPI → другой query
+- Topic формируется на основе tech stack из проекта
+
+**ОБЯЗАТЕЛЬНО** найти примеры testing best practices
+
+Queries для Context7 (адаптируются под проект):
+- "jest mock functions best practices [для framework из контекста]"
+- "playwright selectors stable locators [для app type]"
+- "pytest fixtures async testing [для framework]"
+- "react testing library query priority [version из контекста]"
+- "cypress intercept api testing [для API type]"
+- "supertest api integration testing [для backend]"
+
+Изучить актуальные паттерны тестирования ПЕРЕД написанием тестов
+```
+
+4. **Прочитать правила:**
+   - `.claude/knowledge/common_agent_rules.md`
+   - `.claude/rules/context7_integration.md`
+
+5. **Погружение в детали проекта:**
    - git log --oneline -10 (последние изменения)
    - package.json или requirements.txt (версии библиотек)
    - Существующие тесты: найти паттерны проекта (Glob pattern="**/*.test.*")

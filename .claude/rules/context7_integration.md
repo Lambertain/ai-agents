@@ -1,24 +1,52 @@
 # Context7 Integration - Обязательное правило
 ---
 ## 🎯 КЛЮЧЕВОЕ ПРАВИЛО
-**Context7 ВСЕГДА на шаге 2** - сразу после анализа задачи, ПЕРЕД написанием кода.
+**Context7 на шаге 3** - после быстрого чтения контекста проекта из Archon, ПЕРЕД написанием кода.
 **НИКОГДА не писать код без Context7** - это ведет к устаревшим практикам и багам.
+
+**КРИТИЧНО: Контекст проекта ПЕРЕД Context7!**
+- Сначала понять tech stack проекта из Archon
+- Затем делать точные Context7 запросы под проект
+- Это дает более релевантные примеры
 ---
-## 📋 Workflow поиска примеров
-### 1. Определи технологию задачи
-Примеры:
-- "FastAPI authentication"
-- "React hooks patterns"
-- "Prisma migrations"
-- "Stripe payment integration"
-### 2. Найди library ID в Context7
+## 📋 Workflow использования Context7
+
+### Шаг 1: Быстрое чтение контекста из Archon (30 сек)
+```
+🚨 КРИТИЧНО: Сначала понять контекст проекта!
+
+Если есть project_id:
+1. mcp__archon__find_projects(project_id="...")
+   → Извлечь: tech stack, framework, database type, platform
+
+Если контекста НЕТ в Archon:
+   → Сказать пользователю: "❌ Нет контекста проекта в Archon. Укажите tech stack"
+   → СТОП до получения инструкций
+
+Быстро определить ключевые параметры для точного Context7 query:
+- Backend: FastAPI/Express/Next.js API
+- Frontend: React/Vue/Next.js
+- Database: PostgreSQL/MySQL/MongoDB + ORM (Prisma/TypeORM)
+- Platform: Railway/Vercel/AWS/Local
+```
+
+### Шаг 2: Определи технологию задачи
+Теперь на основе контекста проекта + задачи:
+- Проект: Next.js + Prisma + PostgreSQL → Запрос: "prisma postgresql migrations production"
+- Проект: FastAPI + SQLAlchemy + MySQL → Запрос: "sqlalchemy mysql async queries"
+- Проект: React + TypeScript → Запрос: "react typescript hooks patterns"
+- Проект: Railway deployment → Запрос: "prisma migrate deploy railway ci/cd"
+
+**ТОЧНОСТЬ Context7 запроса = Контекст проекта + Технология задачи**
+
+### Шаг 3: Найди library ID в Context7
 ```python
 mcp__context7__resolve-library-id(
     libraryName="fastapi"  # или "react", "prisma", "stripe"
 )
 # Получишь: context7CompatibleLibraryID="/tiangolo/fastapi"
 ```
-### 3. Получи документацию с примерами
+### Шаг 4: Получи документацию с примерами
 ```python
 mcp__context7__get-library-docs(
     context7CompatibleLibraryID="/tiangolo/fastapi",
@@ -26,13 +54,48 @@ mcp__context7__get-library-docs(
 )
 ```
 **Основной параметр:**
-- `topic`: фокусировка на конкретную тему (например: "authentication jwt")
-### 4. Используй примеры из документации
+- `topic`: фокусировка на конкретную тему, используя контекст проекта
+  - ✅ С контекстом: "postgresql migrations production railway" (точный)
+  - ❌ Без контекста: "migrations" (слишком общий)
+### Шаг 5: Используй примеры из документации
 - ✅ Адаптируй под задачу
 - ✅ Понимай паттерн и best practices
 - ✅ Проверяй версию библиотеки
 - ❌ НЕ копируй слепо
 - ❌ НЕ игнорируй warning'и из документации
+---
+## 💡 Пример полного workflow с контекстом
+
+### ❌ НЕПРАВИЛЬНО (без контекста проекта):
+```
+ЗАДАЧА: "Настроить production migrations"
+→ Context7: "prisma migrations" (слишком общий)
+→ Получил: generic примеры без специфики платформы
+→ Результат: неполное решение, нужны дополнительные итерации
+```
+
+### ✅ ПРАВИЛЬНО (с контекстом проекта):
+```
+ЗАДАЧА: "Настроить production migrations"
+
+ШАГ 1: Быстрый контекст из Archon (30 сек)
+→ mcp__archon__find_projects(project_id="...")
+→ Извлёк: Next.js + Prisma + PostgreSQL + Railway
+
+ШАГ 2: Технология задачи
+→ Определил: Prisma migrations + Production + Railway CI/CD
+
+ШАГ 3-4: Context7 с ТОЧНЫМ запросом
+→ resolve-library-id("prisma")
+→ get-library-docs("/prisma/docs", topic="postgresql migrate deploy railway production")
+→ Получил: точные примеры для Railway deployment, CI/CD integration
+
+ШАГ 5: Реализация
+→ Применил примеры с учетом Railway специфики
+→ Результат: полное решение с первой итерации
+```
+
+**Вывод:** Контекст проекта → Точные Context7 запросы → Релевантные примеры → Быстрое решение
 ---
 ## ⚡ Когда использовать Context7
 **ВСЕГДА ПЕРЕД:**

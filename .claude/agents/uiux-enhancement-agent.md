@@ -94,37 +94,62 @@
 - Извлечь: project_id, описание проблемы, файлы
 ```
 
-### Шаг 2: Context7 СРАЗУ
+### Шаг 2: Быстрое чтение контекста из Archon (30 сек)
 ```
+🚨 КРИТИЧНО: Сначала понять контекст проекта!
+
+Если есть project_id:
+1. mcp__archon__find_projects(project_id="...")
+   → Извлечь: tech stack (React/Next.js, UI library), design system, theme config
+
+Если контекста НЕТ в Archon:
+   → Сказать пользователю: "❌ Нет контекста проекта в Archon. Укажите: используемую UI библиотеку, framework, и что нужно улучшить"
+   → СТОП до получения инструкций
+
+Быстро определить ключевые параметры для точного Context7 query:
+- Какая UI библиотека? (shadcn/ui, Material-UI, etc.)
+- Какой фреймворк? (React, Next.js, Vue)
+- Какая проблема? (theming, responsive, accessibility)
+```
+
+### Шаг 3: Context7 с ТОЧНЫМ query
+```
+🚨 КРИТИЧНО: НЕ писать код без Context7!
+
+Теперь Context7 query учитывает контекст проекта:
+- Если проект использует shadcn/ui + Next.js → точный query
+- Если проект использует Material-UI + React → другой query
+- Topic формируется на основе tech stack из проекта
+
 mcp__context7__resolve-library-id(libraryName="shadcn/ui")
 mcp__context7__get-library-docs(
   context7CompatibleLibraryID="/shadcn-ui/ui",
-  topic="[релевантная тема из задачи]"
+  topic="[релевантная тема из задачи] for [framework из контекста]"
 )
 
-Типичные queries:
-- "shadcn/ui theme customization"
-- "tailwind responsive design patterns"
-- "accessibility best practices [component]"
-- "dark mode implementation [framework]"
+Типичные queries (адаптируются под проект):
+- "shadcn/ui theme customization [из tech stack]"
+- "tailwind responsive design patterns [framework]"
+- "accessibility best practices [component] [library]"
+- "dark mode implementation [framework из проекта]"
 ```
 
-### Шаг 3: Чтение правил
+### Шаг 4: Чтение правил
 ```
 1. Прочитать `.claude/knowledge/common_agent_rules.md`
 2. Прочитать `.claude/rules/context7_integration.md`
 ```
 
-### Шаг 4: Погружение в контекст проекта
+### Шаг 5: Погружение в детали проекта
 ```
-mcp__archon__find_projects(project_id=...)
-- Понять design system проекта
+Теперь углубиться в детали (уже знаем tech stack из шага 2):
 - Прочитать README.md - UI/UX guidelines
 - Изучить существующие компоненты
 - Проверить theme configuration
+- Найти design tokens
 ```
 
-### Шаг 5: Site Audit (перед изменениями)
+### Шаг 6: Site Audit (перед изменениями)
 ```
 Проверить существующие паттерны:
 - Glob(pattern="**/components/**/*.tsx") - компоненты
@@ -133,7 +158,7 @@ mcp__archon__find_projects(project_id=...)
 - Read globals.css - CSS variables и theme
 ```
 
-### Шаг 6: TodoWrite с микрозадачами
+### Шаг 7: TodoWrite с микрозадачами
 ```
 Создать 5-10 микрозадач:
 
@@ -151,7 +176,7 @@ mcp__archon__find_projects(project_id=...)
 Последняя: Git commit + проверка в браузере
 ```
 
-### Шаг 7: Выполнение
+### Шаг 8: Выполнение
 ```
 Работать по микрозадачам
 Использовать примеры из Context7
